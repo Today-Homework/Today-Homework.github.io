@@ -16,7 +16,6 @@ BODY = """
 <div class="rows">
   <div class="row"><div class="k">주소</div><div class="v">https://today-homework.web.app</div></div>
   <div class="row"><div class="k">설치</div><div class="v">필요 없습니다<small>주소로 들어가면 바로 씁니다. 휴대폰·태블릿·컴퓨터 모두 됩니다</small></div></div>
-  <div class="row"><div class="k">이용료</div><div class="v">학생·보호자에게 따로 받지 않습니다</div></div>
 </div>
 
 <h2>무엇을 받나요</h2>

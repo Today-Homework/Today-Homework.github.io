@@ -88,9 +88,11 @@ with open(os.path.join(HERE, '보호자안내문.txt'), 'w', encoding='utf-8') a
 · 선생님 공지가 앱 안에 뜹니다.
 
 ■ 무엇을 받나요
-· 학생 이름, 학년(선택), 로그인 아이디와 비밀번호
-· 숙제 사진, 제출 시각
-그 외에는 받지 않습니다. 주민번호, 주소, 보호자 연락처는 앱에 넣지 않습니다.
+· 학생 이름, 로그인 아이디와 비밀번호
+· 숙제 사진, 선생님께 남기는 쪽지(선택), 제출 시각
+· 만 14세 미만 학생이 직접 가입하는 경우에만 보호자 성함과 연락처
+  (학생 계정은 보통 선생님이 만들어 주셔서, 이 칸은 나오지 않습니다)
+그 외에는 받지 않습니다. 주민번호, 주소, 학생 전화번호, 위치 정보는 앱에 넣지 않습니다.
 
 ■ 누가 볼 수 있나요
 · 학생 본인과 담당 선생님만 봅니다.
@@ -129,19 +131,23 @@ page('개인정보처리방침.html',
 
 <h2>1. 무엇을 받나요</h2>
 <div class="rows">
-  <div class="row"><div class="k">계정을 만들 때</div><div class="v">이름, 로그인 아이디, 비밀번호
-    <small>학년은 넣어도 되고 안 넣어도 됩니다.</small></div></div>
-  <div class="row"><div class="k">숙제를 낼 때</div><div class="v">숙제 사진, 올린 시각</div></div>
-  <div class="row"><div class="k">저절로 쌓이는 것</div><div class="v">승인·반려 기록, 마지막으로 접속한 시각</div></div>
+  <div class="row"><div class="k">계정을 만들 때</div><div class="v">이름, 로그인 아이디, 비밀번호</div></div>
+  <div class="row"><div class="k">숙제를 낼 때</div><div class="v">숙제 사진, 선생님께 남기는 쪽지, 올린 시각
+    <small>쪽지는 안 써도 됩니다.</small></div></div>
+  <div class="row"><div class="k">저절로 쌓이는 것</div><div class="v">가입한 때, 동의한 때, 참여한 반, 승인·반려 기록</div></div>
+  <div class="row"><div class="k">만 14세 미만이<br>직접 가입할 때</div><div class="v">보호자 성함과 연락처
+    <small>법으로 보호자 동의를 확인해야 해서 받습니다. 학생 계정은 선생님이 만들어 주시므로
+    이 칸이 나오지 않습니다.</small></div></div>
 </div>
-<p><b>받지 않는 것</b> — 주민등록번호, 집 주소, 전화번호, 보호자 연락처, 위치, 결제 정보.
-앱에 넣는 칸 자체가 없습니다.</p>
+<p><b>받지 않는 것</b> — 주민등록번호, 집 주소, 학생 전화번호, 위치 정보,
+연락처 목록, 기기 식별자, 결제 정보. 앱에 넣는 칸 자체가 없습니다.</p>
 
 <h2>2. 왜 받나요</h2>
 <ul>
   <li>이름·아이디·비밀번호 — 누가 로그인했는지 가리려고</li>
-  <li>숙제 사진 — 선생님이 보고 확인하려고</li>
+  <li>숙제 사진과 쪽지 — 선생님이 보고 확인하려고</li>
   <li>승인 기록 — 학생과 보호자가 지난 숙제를 다시 보려고</li>
+  <li>보호자 성함·연락처 — 만 14세 미만 동의를 확인하려고</li>
 </ul>
 <p>이 셋 말고 다른 데는 쓰지 않습니다. 광고에 쓰지 않고, 팔지 않습니다.</p>
 
@@ -222,13 +228,14 @@ page('개인정보와_안전장치.html',
 <p>앱이 서버에 만드는 자료는 네 묶음뿐입니다. 이 밖의 자료는 없습니다.</p>
 <div class="rows">
   <div class="row"><div class="k">users</div><div class="v">계정
-    <small>이름 · 아이디 · 비밀번호(변환된 값) · 역할(학생/선생님) · 학년(선택) · 만든 시각</small></div></div>
+    <small>이름 · 아이디 · 비밀번호(변환된 값) · 역할(학생/선생님) · 가입한 때 · 동의한 때
+    · 만 14세 미만이 직접 가입한 경우에만 보호자 성함과 연락처</small></div></div>
   <div class="row"><div class="k">classes</div><div class="v">반
     <small>반 이름 · 담당 선생님 · 학생 명단</small></div></div>
   <div class="row"><div class="k">homeworks</div><div class="v">숙제
     <small>제목 · 설명 · 마감일 · 낸 선생님</small></div></div>
   <div class="row"><div class="k">submissions</div><div class="v">제출물
-    <small>학생 · 숙제 · 사진 · 올린 시각 · 상태(기다림/승인/다시)</small></div></div>
+    <small>학생 · 숙제 · 사진 · 쪽지 · 올린 시각 · 상태(기다림/승인/다시)</small></div></div>
 </div>
 <div class="note">
   <b>사진은 어떻게 들어가나요.</b> 휴대폰에서 찍은 원본을 그대로 올리지 않습니다.

@@ -47,7 +47,7 @@ async function useLocalSdk(ctx, opts) {
 }
 
 module.exports = {
-  exe: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  exe: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
   args: ['--no-sandbox'],
   base: 'http://localhost:8777/%EC%98%A4%EB%8A%98%EC%9D%98%EC%88%99%EC%A0%9C.html',
   useLocalSdk,

@@ -1,0 +1,52 @@
+
+[선생님] 가입 → 로그인 → 반 만들기
+  ✅ 선생님 로그인 — page-t-home
+  ✅ 반 생성
+
+[선생님] 학생 계정 발급
+   발급: [{"name":"이준호","id":"834zwk5","pw":"@abcd1234"},{"name":"박지민","id":"834jphd","pw":"@abcd1234"}]
+  ✅ 학생 계정 2개 발급 — 2개
+  ✅ 명단에 학생 표시
+
+[선생님] 숙제 내기
+  ✅ 숙제 저장
+
+[학생] 발급받은 아이디로 로그인 — 다른 기기
+  ✅ 학생 로그인 — page-home / 
+  ✅ 첫 로그인에 비번 변경 요구
+  ✅ 비번 변경 완료
+   학생이 본 것: {"cls":1,"hw":1,"name":"연동반kpw4"}
+  ✅ ★ 선생님이 낸 숙제가 학생에게 도착 — 1건
+
+[학생] 숙제 제출
+   학생 상태: {"subs":1,"status":["pending"],"ids":["hw1_mxqfl8k6_aUkloyYiErXveqOlqf9WBIcBm8F2"],"uid":"aUkloyYiErXveqOlqf9WBIcBm8F2","currentUserId":"aUkloyYiErXveqOlqf9WBIcBm8F2","pending":0,"failed":false,"modal":false,"modalText":"인터넷 연결을 확인하고 다시 시도해 주세요"}
+  ✅ 제출 저장 — ["pending"]
+  ✅ 서버 쓰기 실패 없음 — 인터넷 연결을 확인하고 다시 시도해 주세요
+
+[선생님] 제출물이 보이는지
+   선생님이 본 것: {"subs":1,"status":"pending","photoCount":1,"loaded":false}
+  ✅ ★ 학생 제출물이 선생님에게 도착
+  ✅ 사진은 목록에서 안 받아옴(지연 로딩)
+
+[선생님] 사진 열어보기 + 승인
+   서버 사진 문서: {"개수":1,"ids":["0"]}
+   사진: {"loaded":true,"n":1,"isImage":true,"shown":1}
+  ✅ 열어볼 때 사진을 받아옴
+  ✅ 화면에 사진 표시 — 1장
+  ✅ 선생님 승인 처리(화면)
+   서버 확인: {"pending":0,"failed":false,"서버status":"approved"}
+  ✅ 승인이 서버에 반영 — {"pending":0,"failed":false,"서버status":"approved"}
+   학생 구독 상태: {"subs":1,"ids":["hw1_mxqfl8k6_aUkloyYiErXveqOlqf9WBIcBm8F2"],"hwIds":["hw1_mxqfl8k6"],"uid":"aUkloyYiErXveqOlqf9WBIcBm8F2","구독수":6}
+
+[학생] 승인 결과가 보이는지
+  ✅ ★ 승인 결과가 학생에게 도착 — approved
+
+[학생] 새로고침해도 유지되는지
+    {"page":"page-home","cls":1,"hw":1,"sub":1,"status":"approved"}
+  ✅ 새로고침 후 로그인 유지
+  ✅ 새로고침 후 자료 유지
+
+오류 0
+
+🎉 전체 통과
+e2e2 exit=0
