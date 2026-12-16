@@ -101,15 +101,21 @@ class Images:
         self.items = []          # (이름, 바이트)
 
     def add(self, name, width_mm=45):
-        from PIL import Image
+        # 이 컨테이너의 Pillow 가 깨져 있어 ImageMagick 으로 줄이고 jpeg 로 바꾼다
+        import subprocess, tempfile
         p = os.path.join(SHOTS, name + '.png')
         if not os.path.exists(p):
             raise SystemExit('화면 사진 없음: ' + p)
-        im = Image.open(p).convert('RGB')
-        w = 900
-        im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
-        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=74, optimize=True)
-        data = buf.getvalue()
+        tmp = tempfile.mktemp(suffix='.jpg')
+        subprocess.run(['/usr/bin/convert', p, '-resize', '900x',
+                        '-quality', '74', tmp], check=True)
+        with open(tmp, 'rb') as f:
+            data = f.read()
+        dim = subprocess.run(['/usr/bin/identify', '-format', '%w %h', tmp],
+                             capture_output=True, text=True, check=True).stdout.split()
+        os.unlink(tmp)
+        class _IM: pass
+        im = _IM(); im.width, im.height = int(dim[0]), int(dim[1])
         idx = len(self.items) + 1
         key = 'image%d' % idx
         self.items.append((key + '.jpg', data))

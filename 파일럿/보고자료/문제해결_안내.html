@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문제 해결 안내</title>
+<style>
+  @page{ margin:18mm 16mm; }
+  *{ box-sizing:border-box; }
+  body{
+    max-width:740px; margin:0 auto; padding:40px 24px 80px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    font-size:15px; line-height:1.85; color:#23262E;
+    word-break:keep-all;
+  }
+
+  /* ── 머리 ── */
+  .eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:.08em;
+            color:#5B7CBF; margin:0 0 8px; }
+  h1{ font-size:30px; font-weight:800; line-height:1.3; letter-spacing:-.02em;
+      color:#15264A; margin:0 0 8px; }
+  .lede{ font-size:15.5px; color:#5E6472; margin:0 0 26px; }
+
+  /* 이 문서는 누가·언제·왜 읽나 */
+  .forwho{
+    border-left:4px solid #5B7CBF; background:#F5F8FD;
+    padding:14px 20px; margin:0 0 36px; border-radius:0 8px 8px 0;
+    font-size:14.5px; line-height:1.7;
+  }
+  .forwho b{ color:#15264A; }
+
+  /* ── 구역 ── */
+  h2{
+    font-size:20px; font-weight:700; color:#15264A; letter-spacing:-.01em;
+    margin:40px 0 14px; padding-bottom:9px; border-bottom:2px solid #E3E8F2;
+  }
+  h2:first-of-type{ margin-top:0; }
+  h3{ font-size:16px; font-weight:700; color:#2B3550; margin:26px 0 8px; }
+  p{ margin:0 0 14px; }
+  .sub{ font-size:13.5px; color:#6B7280; line-height:1.7; }
+
+  /* ── 목록: 표 대신 쓰는 기본 ── */
+  .rows{ margin:0 0 18px; }
+  .row{
+    display:flex; gap:18px; padding:13px 0; border-bottom:1px solid #EDF0F6;
+    align-items:baseline;
+  }
+  .row:last-child{ border-bottom:none; }
+  .row .k{ flex:0 0 150px; font-weight:700; color:#2B3550; font-size:14.5px; }
+  .row .v{ flex:1; min-width:0; }
+  .row .v small{ display:block; color:#6B7280; font-size:13px; line-height:1.65; margin-top:2px; }
+  @media(max-width:520px){
+    .row{ flex-direction:column; gap:3px; }
+    .row .k{ flex:none; }
+  }
+
+  ul{ margin:0 0 16px; padding-left:22px; }
+  li{ margin-bottom:7px; }
+
+  /* ── 강조 상자 ── */
+  .note{
+    background:#FFF8E8; border:1px solid #F0DFB4; border-radius:10px;
+    padding:15px 20px; margin:0 0 20px; font-size:14.5px; line-height:1.72;
+  }
+  .note b{ color:#8A6400; }
+  .key{
+    background:#F5F8FD; border:1px solid #D9E3F3; border-radius:10px;
+    padding:16px 20px; margin:0 0 20px; font-size:14.5px; line-height:1.72;
+  }
+  .key b{ color:#15264A; }
+
+  /* ── 볼 수 있나 / 없나 ── */
+  .seegrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 18px; }
+  @media(max-width:520px){ .seegrid{ grid-template-columns:1fr; } }
+  .see{ border:1px solid #DCE6D8; background:#F4FAF3; border-radius:10px; padding:13px 16px; }
+  .see.no{ border-color:#F0D4D2; background:#FDF5F4; }
+  .see .mark{ font-size:13px; font-weight:800; letter-spacing:.04em; color:#1F7A4D; }
+  .see.no .mark{ color:#C0453E; }
+  .see .who{ font-weight:700; font-size:15px; margin:3px 0 1px; color:#23262E; }
+  .see .what{ font-size:13.5px; color:#5E6472; }
+
+  /* ── 서명란 ── */
+  .step{ margin:0 0 22px; }
+  .step .num{
+    display:inline-block; background:#15264A; color:#fff; font-weight:800;
+    font-size:12.5px; border-radius:20px; padding:2px 11px; margin-bottom:9px;
+  }
+  .pick{ font-size:16.5px; line-height:2.3; }
+  .pick .box{ font-size:19px; margin-right:7px; }
+  .pick .tail{ font-size:13.5px; color:#6B7280; }
+  .fill{ display:inline-block; min-width:110px; border-bottom:1.3px solid #9AA0AE; }
+  .signbox{ border:1.5px solid #CFD7E6; border-radius:12px; padding:22px 24px; }
+  .signbox .line{ margin:0 0 17px; font-size:15.5px; }
+  .signbox .line:last-child{ margin-bottom:0; }
+
+  footer{
+    margin-top:46px; padding-top:18px; border-top:1px solid #E3E8F2;
+    font-size:12.5px; color:#8A8FA3; display:flex; flex-wrap:wrap; gap:6px 20px;
+  }
+  @media print{ body{ padding:0; max-width:none; } }
+
+  .shot{ margin:0; }
+  .shotcap{ font-size:13px; color:#5E6472; margin-top:7px; line-height:1.6; }
+  .shots{ display:grid; grid-template-columns:1fr 1fr; gap:22px 20px; margin:0 0 22px; }
+  @media(max-width:520px){ .shots{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<p class="eyebrow">곤란할 때</p>
+<h1>문제 해결 안내</h1>
+<p class="lede">자주 생기는 일과, 그때 무엇을 누르면 되는지 모았습니다.</p>
+<div class="forwho"><b>누가</b> 선생님 · 학생 누구나 &nbsp;|&nbsp; <b>언제</b> 뭔가 안 될 때 &nbsp;|&nbsp; <b>왜</b> 연락하기 전에 대부분 여기서 해결되니까</div>
+
+<div class="key">
+  <b>먼저 이것부터.</b> 거의 모든 문제는 이 둘 중 하나로 풀립니다.<br>
+  ① 화면을 아래로 당겨 새로고침 &nbsp; ② 로그아웃했다가 다시 로그인
+</div>
+
+<h2>로그인</h2>
+<div class="rows">
+  <div class="row"><div class="k">비밀번호를 잊었어요</div><div class="v">
+    <b>학생</b> — 선생님께 말씀드리면 학생 명단에서 새로 발급해 주십니다.<br>
+    <b>선생님</b> — 아래 연락처로 말씀해 주세요. 직접 되돌리는 기능은 일부러 넣지 않았습니다.
+    <small>메일이나 문자로 비밀번호를 보내는 기능이 없어서, 그 경로로 계정을 빼앗길 일도 없습니다.</small></div></div>
+  <div class="row"><div class="k">아이디가 틀렸대요</div><div class="v">
+    앞뒤에 빈칸이 들어갔는지 보세요. 휴대폰 자판이 첫 글자를 대문자로 바꾸는 경우도 많습니다.</div></div>
+  <div class="row"><div class="k">첫 비밀번호 화면을 놓쳤어요</div><div class="v">
+    선생님이 학생 명단에서 다시 발급하시면 됩니다.</div></div>
+</div>
+
+<h2>사진 올리기</h2>
+<div class="rows">
+  <div class="row"><div class="k">올라가다 멈춰요</div><div class="v">
+    인터넷이 약한 곳일 수 있습니다. 와이파이를 끄고 데이터로, 또는 그 반대로 바꿔 보세요.</div></div>
+  <div class="row"><div class="k">「사진 올리기」를 눌러도 아무 일이 없어요</div><div class="v">
+    브라우저가 사진첩 접근을 막고 있을 수 있습니다. 휴대폰 설정 → 브라우저 → 사진 권한을 켜 주세요.</div></div>
+  <div class="row"><div class="k">사진이 돌아가 있어요</div><div class="v">
+    보는 데는 문제가 없습니다. 많이 불편하시면 다시 찍어 올려 주세요.</div></div>
+  <div class="row"><div class="k">글씨가 안 읽혀요</div><div class="v">
+    밝은 데서 그림자 없이 다시 찍어 주세요. 선생님은 「다시」를 눌러 재제출을 요청하시면 됩니다.</div></div>
+  <div class="row"><div class="k">제출을 취소하고 싶어요</div><div class="v">
+    승인되기 전이면 사진을 지우고 다시 올릴 수 있습니다.</div></div>
+</div>
+
+<h2>화면이 이상할 때</h2>
+<div class="rows">
+  <div class="row"><div class="k">숙제가 안 보여요</div><div class="v">
+    ① 아직 안 내셨을 수 있습니다. ② 다른 반에 들어가 있을 수 있습니다.
+    ③ 화면을 당겨 새로고침해 보세요.</div></div>
+  <div class="row"><div class="k">공지가 안 보여요</div><div class="v">
+    공지는 올린 뒤 바로 뜹니다. 안 보이면 새로고침해 주세요.</div></div>
+  <div class="row"><div class="k">글자가 너무 작거나 커요</div><div class="v">
+    브라우저 확대·축소가 바뀌어 있을 수 있습니다. 브라우저 메뉴에서 100%로 맞춰 주세요.</div></div>
+  <div class="row"><div class="k">화면이 하얗게만 나와요</div><div class="v">
+    브라우저를 완전히 닫았다가 다시 열어 주세요. 그래도 그러면 연락 주세요.</div></div>
+</div>
+
+<h2>계정 관리</h2>
+<div class="rows">
+  <div class="row"><div class="k">학생이 학원을 그만뒀어요</div><div class="v">
+    학생 명단에서 내보내면 됩니다. 그 학생의 사진과 기록도 같이 지워집니다.</div></div>
+  <div class="row"><div class="k">반 이름을 바꾸고 싶어요</div><div class="v">
+    반 설정에서 바꿀 수 있습니다. 학생들에게는 바로 반영됩니다.</div></div>
+  <div class="row"><div class="k">학생 이름을 잘못 넣었어요</div><div class="v">
+    학생 명단에서 고칠 수 있습니다. 아이디는 바뀌지 않습니다.</div></div>
+  <div class="row"><div class="k">반을 통째로 지우고 싶어요</div><div class="v">
+    지우면 그 반의 숙제와 제출물이 전부 사라지고 <b>되돌릴 수 없습니다.</b> 먼저 한 번 더 확인해 주세요.</div></div>
+</div>
+
+<h2>이건 원래 안 됩니다</h2>
+<p>고장이 아니라 처음부터 넣지 않은 기능입니다.</p>
+<ul>
+  <li><b>비밀번호 찾기 메일</b> — 넣지 않았습니다. 선생님이 재발급해 주셔야 합니다.</li>
+  <li><b>알림(푸시)</b> — 숙제가 올라와도 휴대폰 알림이 오지 않습니다. 직접 들어와서 보셔야 합니다.</li>
+  <li><b>오프라인</b> — 인터넷 없이는 쓸 수 없습니다.</li>
+  <li><b>지운 것 되살리기</b> — 백업을 두지 않습니다. 지우면 끝입니다.</li>
+  <li><b>보호자 계정</b> — 따로 없습니다. 학생 계정으로 같이 보시면 됩니다.</li>
+</ul>
+
+<h2>그래도 안 될 때</h2>
+<p>연락 주실 때 아래 셋만 알려 주시면 훨씬 빨리 찾습니다.</p>
+<div class="rows">
+  <div class="row"><div class="k">① 무엇을 했나</div><div class="v">「숙제를 열고 사진 올리기를 눌렀다」처럼</div></div>
+  <div class="row"><div class="k">② 무엇이 떴나</div><div class="v">화면을 찍어서 보내 주시면 가장 좋습니다</div></div>
+  <div class="row"><div class="k">③ 무엇으로 했나</div><div class="v">아이폰인지 안드로이드인지, 컴퓨터인지</div></div>
+</div>
+<p class="sub">김주원 / kimnui2012@gmail.com</p>
+
+<footer><span>김주원 · kimnui2012@gmail.com</span><span>2026년 12월 17일</span></footer>
+</body>
+</html>

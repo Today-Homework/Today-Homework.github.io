@@ -134,3 +134,38 @@ def page(fname, title, eyebrow, lede, forwho, body, foot=None):
         f.write(html)
     print('  ✓ %-34s %5.0f KB' % (fname, os.path.getsize(out) / 1024))
     return out
+
+
+# ── 화면 사진 넣기 ────────────────────────────────────────────────
+# 이 컨테이너의 Pillow(파이썬 이미지 라이브러리)가 깨져 있어서
+# 대신 ImageMagick 의 convert 명령으로 크기를 줄이고 jpeg 로 바꾼다.
+import base64, subprocess, tempfile
+
+def shot(name, width, cap=None):
+    """manual/<name>.png 를 width 픽셀 폭으로 줄여 문서 안에 박아 넣는다."""
+    src = os.path.join(HERE, 'manual', name + '.png')
+    if not os.path.exists(src):
+        return '<p class="sub">(사진 없음: %s)</p>' % name
+    tmp = tempfile.mktemp(suffix='.jpg')
+    subprocess.run(['/usr/bin/convert', src,
+                    '-resize', '%dx' % (width * 2),
+                    '-quality', '72', tmp], check=True)
+    with open(tmp, 'rb') as f:
+        b64 = base64.b64encode(f.read()).decode()
+    os.unlink(tmp)
+    img = ('<img src="data:image/jpeg;base64,%s" width="%d" '
+           'style="display:block;border:1px solid #DDE2EC;border-radius:10px">'
+           % (b64, width))
+    if cap:
+        img += '<div class="shotcap">%s</div>' % cap
+    return '<figure class="shot">%s</figure>' % img
+
+
+SHOT_CSS = """
+  .shot{ margin:0; }
+  .shotcap{ font-size:13px; color:#5E6472; margin-top:7px; line-height:1.6; }
+  .shots{ display:grid; grid-template-columns:1fr 1fr; gap:22px 20px; margin:0 0 22px; }
+  @media(max-width:520px){ .shots{ grid-template-columns:1fr; } }
+"""
+
+CSS = CSS + SHOT_CSS

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>운영 안내</title>
+<style>
+  @page{ margin:18mm 16mm; }
+  *{ box-sizing:border-box; }
+  body{
+    max-width:740px; margin:0 auto; padding:40px 24px 80px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    font-size:15px; line-height:1.85; color:#23262E;
+    word-break:keep-all;
+  }
+
+  /* ── 머리 ── */
+  .eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:.08em;
+            color:#5B7CBF; margin:0 0 8px; }
+  h1{ font-size:30px; font-weight:800; line-height:1.3; letter-spacing:-.02em;
+      color:#15264A; margin:0 0 8px; }
+  .lede{ font-size:15.5px; color:#5E6472; margin:0 0 26px; }
+
+  /* 이 문서는 누가·언제·왜 읽나 */
+  .forwho{
+    border-left:4px solid #5B7CBF; background:#F5F8FD;
+    padding:14px 20px; margin:0 0 36px; border-radius:0 8px 8px 0;
+    font-size:14.5px; line-height:1.7;
+  }
+  .forwho b{ color:#15264A; }
+
+  /* ── 구역 ── */
+  h2{
+    font-size:20px; font-weight:700; color:#15264A; letter-spacing:-.01em;
+    margin:40px 0 14px; padding-bottom:9px; border-bottom:2px solid #E3E8F2;
+  }
+  h2:first-of-type{ margin-top:0; }
+  h3{ font-size:16px; font-weight:700; color:#2B3550; margin:26px 0 8px; }
+  p{ margin:0 0 14px; }
+  .sub{ font-size:13.5px; color:#6B7280; line-height:1.7; }
+
+  /* ── 목록: 표 대신 쓰는 기본 ── */
+  .rows{ margin:0 0 18px; }
+  .row{
+    display:flex; gap:18px; padding:13px 0; border-bottom:1px solid #EDF0F6;
+    align-items:baseline;
+  }
+  .row:last-child{ border-bottom:none; }
+  .row .k{ flex:0 0 150px; font-weight:700; color:#2B3550; font-size:14.5px; }
+  .row .v{ flex:1; min-width:0; }
+  .row .v small{ display:block; color:#6B7280; font-size:13px; line-height:1.65; margin-top:2px; }
+  @media(max-width:520px){
+    .row{ flex-direction:column; gap:3px; }
+    .row .k{ flex:none; }
+  }
+
+  ul{ margin:0 0 16px; padding-left:22px; }
+  li{ margin-bottom:7px; }
+
+  /* ── 강조 상자 ── */
+  .note{
+    background:#FFF8E8; border:1px solid #F0DFB4; border-radius:10px;
+    padding:15px 20px; margin:0 0 20px; font-size:14.5px; line-height:1.72;
+  }
+  .note b{ color:#8A6400; }
+  .key{
+    background:#F5F8FD; border:1px solid #D9E3F3; border-radius:10px;
+    padding:16px 20px; margin:0 0 20px; font-size:14.5px; line-height:1.72;
+  }
+  .key b{ color:#15264A; }
+
+  /* ── 볼 수 있나 / 없나 ── */
+  .seegrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 18px; }
+  @media(max-width:520px){ .seegrid{ grid-template-columns:1fr; } }
+  .see{ border:1px solid #DCE6D8; background:#F4FAF3; border-radius:10px; padding:13px 16px; }
+  .see.no{ border-color:#F0D4D2; background:#FDF5F4; }
+  .see .mark{ font-size:13px; font-weight:800; letter-spacing:.04em; color:#1F7A4D; }
+  .see.no .mark{ color:#C0453E; }
+  .see .who{ font-weight:700; font-size:15px; margin:3px 0 1px; color:#23262E; }
+  .see .what{ font-size:13.5px; color:#5E6472; }
+
+  /* ── 서명란 ── */
+  .step{ margin:0 0 22px; }
+  .step .num{
+    display:inline-block; background:#15264A; color:#fff; font-weight:800;
+    font-size:12.5px; border-radius:20px; padding:2px 11px; margin-bottom:9px;
+  }
+  .pick{ font-size:16.5px; line-height:2.3; }
+  .pick .box{ font-size:19px; margin-right:7px; }
+  .pick .tail{ font-size:13.5px; color:#6B7280; }
+  .fill{ display:inline-block; min-width:110px; border-bottom:1.3px solid #9AA0AE; }
+  .signbox{ border:1.5px solid #CFD7E6; border-radius:12px; padding:22px 24px; }
+  .signbox .line{ margin:0 0 17px; font-size:15.5px; }
+  .signbox .line:last-child{ margin-bottom:0; }
+
+  footer{
+    margin-top:46px; padding-top:18px; border-top:1px solid #E3E8F2;
+    font-size:12.5px; color:#8A8FA3; display:flex; flex-wrap:wrap; gap:6px 20px;
+  }
+  @media print{ body{ padding:0; max-width:none; } }
+
+  .shot{ margin:0; }
+  .shotcap{ font-size:13px; color:#5E6472; margin-top:7px; line-height:1.6; }
+  .shots{ display:grid; grid-template-columns:1fr 1fr; gap:22px 20px; margin:0 0 22px; }
+  @media(max-width:520px){ .shots{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<p class="eyebrow">인수인계</p>
+<h1>운영 안내</h1>
+<p class="lede">이 앱이 무엇으로 만들어졌고, 고치거나 올릴 때 무엇을 건드리는지 적었습니다.</p>
+<div class="forwho"><b>누가</b> 나중에 이 앱을 맡게 될 사람 &nbsp;|&nbsp; <b>언제</b> 고치거나 다시 올려야 할 때 &nbsp;|&nbsp; <b>왜</b> 만든 사람이 없어도 돌아가게 하려고</div>
+
+<h2>한 줄 요약</h2>
+<div class="key">
+  HTML 파일 <b>하나</b>입니다. 그 안에 화면·디자인·동작이 전부 들어 있습니다.
+  자료만 구글 Firebase 서버에 둡니다.
+</div>
+
+<h2>무엇으로 만들었나</h2>
+<div class="rows">
+  <div class="row"><div class="k">앱 본체</div><div class="v"><code>오늘의숙제.html</code> 파일 하나
+    <small>약 39만 글자, 1만 줄. 화면 20개. 따로 빌드하거나 설치할 것이 없습니다.</small></div></div>
+  <div class="row"><div class="k">쓰는 기술</div><div class="v">순수 HTML · CSS · 자바스크립트
+    <small>React 같은 프레임워크를 쓰지 않았습니다. 브라우저만 있으면 열립니다.</small></div></div>
+  <div class="row"><div class="k">자료 보관</div><div class="v">Firebase Cloud Firestore (서울)</div></div>
+  <div class="row"><div class="k">주소 제공</div><div class="v">Firebase Hosting</div></div>
+  <div class="row"><div class="k">프로젝트 이름</div><div class="v"><code>today-homework</code></div></div>
+  <div class="row"><div class="k">주소</div><div class="v">https://today-homework.web.app</div></div>
+</div>
+
+<h2>파일이 어디 있나</h2>
+<div class="rows">
+  <div class="row"><div class="k">오늘의숙제.html</div><div class="v">앱 본체. 여기만 고치면 됩니다.</div></div>
+  <div class="row"><div class="k">index.html</div><div class="v">위 파일의 사본. 내용이 똑같아야 합니다.</div></div>
+  <div class="row"><div class="k">deploy/public/index.html</div><div class="v">올릴 때 쓰는 사본. 역시 내용이 똑같아야 합니다.</div></div>
+  <div class="row"><div class="k">firestore.rules</div><div class="v">누가 무엇을 볼 수 있는지 정한 서버 규칙</div></div>
+  <div class="row"><div class="k">파일럿/검사/</div><div class="v">자동 검사 11종. 고친 뒤에는 이걸 돌려 봅니다.</div></div>
+  <div class="row"><div class="k">파일럿/보고자료/</div><div class="v">이 문서들과 만드는 스크립트</div></div>
+</div>
+<div class="note">
+  <b>사본 세 개는 반드시 같아야 합니다.</b> 하나만 고치고 올리면 화면과 서버가 어긋납니다.
+  올리기 전에 세 파일의 크기가 같은지 꼭 확인하세요.
+</div>
+
+<h2>고쳐서 다시 올리는 순서</h2>
+<div class="step"><span class="num">1</span>
+  <p><code>오늘의숙제.html</code>을 고칩니다.</p></div>
+<div class="step"><span class="num">2</span>
+  <p>같은 내용을 <code>index.html</code>과 <code>deploy/public/index.html</code>에 복사합니다.</p></div>
+<div class="step"><span class="num">3</span>
+  <p>검사를 돌립니다. <code>파일럿/검사/runall.sh</code> — 223가지가 전부 통과해야 합니다.</p></div>
+<div class="step"><span class="num">4</span>
+  <p>올립니다. <code>cd deploy &amp;&amp; firebase deploy --only hosting --project today-homework</code></p></div>
+<div class="step"><span class="num">5</span>
+  <p>주소를 열어 실제로 바뀌었는지 눈으로 확인합니다.</p></div>
+
+<h2>서버 규칙을 바꿀 때</h2>
+<p><code>firestore.rules</code>를 고친 뒤 올립니다.
+<code>firebase deploy --only firestore:rules --project today-homework</code></p>
+<p>이 규칙이 안전의 핵심입니다. 느슨하게 바꾸면 다른 반 자료가 열립니다.
+바꾸기 전에 <code>파일럿/검사/attack.js</code>를 꼭 돌려 보세요 — 남의 자료에 손대는 상황을 15가지 시험합니다.</p>
+
+<h2>관리자 모드</h2>
+<p>공지를 올리고 전체 현황을 보는 화면입니다. 평소에는 보이지 않습니다.</p>
+<div class="rows">
+  <div class="row"><div class="k">여는 법</div><div class="v">로그인 화면의 「만나서 반가워요」 글자를 다섯 번 누르면 비밀번호 칸이 뜹니다.</div></div>
+  <div class="row"><div class="k">비밀번호</div><div class="v">이 문서에 적지 않습니다. 따로 전달합니다.
+    <small>처음 쓰실 때 반드시 바꾸세요.</small></div></div>
+  <div class="row"><div class="k">할 수 있는 것</div><div class="v">공지 올리기·지우기, 서버 사용 현황 보기(사진 장수, 쌓인 용량)</div></div>
+</div>
+
+<h2>전부 지우고 처음부터 시작하기</h2>
+<p>시험 삼아 넣었던 계정과 사진을 싹 지우고 싶을 때 씁니다.</p>
+<p><code>reset/</code> 폴더에 두 개의 스크립트가 있습니다.</p>
+<div class="rows">
+  <div class="row"><div class="k">delete-all-users.js</div><div class="v">계정·반·숙제·제출물을 전부 지웁니다</div></div>
+  <div class="row"><div class="k">set-password.js</div><div class="v">특정 계정의 비밀번호를 다시 정합니다</div></div>
+</div>
+<div class="note">
+  <b>되돌릴 수 없습니다.</b> 실제 사용을 시작한 뒤에는 절대 돌리지 마세요.
+</div>
+
+<h2>검사 11종</h2>
+<div class="rows">
+  <div class="row"><div class="k">e2e2</div><div class="v">가입과 로그인</div></div>
+  <div class="row"><div class="k">e2e5 · e2e6</div><div class="v">반 만들기, 학생 계정 발급</div></div>
+  <div class="row"><div class="k">e2e7</div><div class="v">숙제 내기와 목록</div></div>
+  <div class="row"><div class="k">e2e8 · e2e9</div><div class="v">달력, 마이페이지</div></div>
+  <div class="row"><div class="k">e2e10</div><div class="v">첫 사용 안내(투어)</div></div>
+  <div class="row"><div class="k">e2e11</div><div class="v">사진 올리기부터 승인까지 전체 흐름</div></div>
+  <div class="row"><div class="k">e2e12</div><div class="v">공지</div></div>
+  <div class="row"><div class="k">e2e13</div><div class="v">관리자 모드와 서버 현황</div></div>
+  <div class="row"><div class="k">attack</div><div class="v">남의 자료를 건드리려는 시도 15가지</div></div>
+</div>
+<p class="sub">전부 자동입니다. 브라우저를 프로그램이 직접 눌러 가며 확인합니다.
+사람이 손으로 확인할 필요가 없습니다.</p>
+
+<h2>앞으로 하면 좋을 것</h2>
+<div class="rows">
+  <div class="row"><div class="k">알림</div><div class="v">숙제가 올라오면 휴대폰에 알림이 가게. 지금은 없습니다.</div></div>
+  <div class="row"><div class="k">앱 안 동의 화면</div><div class="v">지금은 종이 동의서로 받습니다. 가입할 때 앱에서 받게 하면 더 깔끔합니다.</div></div>
+  <div class="row"><div class="k">짧은 주소</div><div class="v">today-homework.web.app 대신 외우기 쉬운 주소</div></div>
+</div>
+
+<h2>연락처</h2>
+<div class="rows">
+  <div class="row"><div class="k">만든 사람</div><div class="v">김주원</div></div>
+  <div class="row"><div class="k">메일</div><div class="v">kimnui2012@gmail.com</div></div>
+  <div class="row"><div class="k">이 문서 날짜</div><div class="v">2026년 12월 17일</div></div>
+</div>
+
+<footer><span>김주원 · kimnui2012@gmail.com</span><span>2026년 12월 17일</span></footer>
+</body>
+</html>

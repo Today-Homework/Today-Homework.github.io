@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인정보 처리방침</title>
+<style>
+  @page{ margin:18mm 16mm; }
+  *{ box-sizing:border-box; }
+  body{
+    max-width:740px; margin:0 auto; padding:40px 24px 80px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    font-size:15px; line-height:1.85; color:#23262E;
+    word-break:keep-all;
+  }
+
+  /* ── 머리 ── */
+  .eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:.08em;
+            color:#5B7CBF; margin:0 0 8px; }
+  h1{ font-size:30px; font-weight:800; line-height:1.3; letter-spacing:-.02em;
+      color:#15264A; margin:0 0 8px; }
+  .lede{ font-size:15.5px; color:#5E6472; margin:0 0 26px; }
+
+  /* 이 문서는 누가·언제·왜 읽나 */
+  .forwho{
+    border-left:4px solid #5B7CBF; background:#F5F8FD;
+    padding:14px 20px; margin:0 0 36px; border-radius:0 8px 8px 0;
+    font-size:14.5px; line-height:1.7;
+  }
+  .forwho b{ color:#15264A; }
+
+  /* ── 구역 ── */
+  h2{
+    font-size:20px; font-weight:700; color:#15264A; letter-spacing:-.01em;
+    margin:40px 0 14px; padding-bottom:9px; border-bottom:2px solid #E3E8F2;
+  }
+  h2:first-of-type{ margin-top:0; }
+  h3{ font-size:16px; font-weight:700; color:#2B3550; margin:26px 0 8px; }
+  p{ margin:0 0 14px; }
+  .sub{ font-size:13.5px; color:#6B7280; line-height:1.7; }
+
+  /* ── 목록: 표 대신 쓰는 기본 ── */
+  .rows{ margin:0 0 18px; }
+  .row{
+    display:flex; gap:18px; padding:13px 0; border-bottom:1px solid #EDF0F6;
+    align-items:baseline;
+  }
+  .row:last-child{ border-bottom:none; }
+  .row .k{ flex:0 0 150px; font-weight:700; color:#2B3550; font-size:14.5px; }
+  .row .v{ flex:1; min-width:0; }
+  .row .v small{ display:block; color:#6B7280; font-size:13px; line-height:1.65; margin-top:2px; }
+  @media(max-width:520px){
+    .row{ flex-direction:column; gap:3px; }
+    .row .k{ flex:none; }
+  }
+
+  ul{ margin:0 0 16px; padding-left:22px; }
+  li{ margin-bottom:7px; }
+
+  /* ── 강조 상자 ── */
+  .note{
+    background:#FFF8E8; border:1px solid #F0DFB4; border-radius:10px;
+    padding:15px 20px; margin:0 0 20px; font-size:14.5px; line-height:1.72;
+  }
+  .note b{ color:#8A6400; }
+  .key{
+    background:#F5F8FD; border:1px solid #D9E3F3; border-radius:10px;
+    padding:16px 20px; margin:0 0 20px; font-size:14.5px; line-height:1.72;
+  }
+  .key b{ color:#15264A; }
+
+  /* ── 볼 수 있나 / 없나 ── */
+  .seegrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 18px; }
+  @media(max-width:520px){ .seegrid{ grid-template-columns:1fr; } }
+  .see{ border:1px solid #DCE6D8; background:#F4FAF3; border-radius:10px; padding:13px 16px; }
+  .see.no{ border-color:#F0D4D2; background:#FDF5F4; }
+  .see .mark{ font-size:13px; font-weight:800; letter-spacing:.04em; color:#1F7A4D; }
+  .see.no .mark{ color:#C0453E; }
+  .see .who{ font-weight:700; font-size:15px; margin:3px 0 1px; color:#23262E; }
+  .see .what{ font-size:13.5px; color:#5E6472; }
+
+  /* ── 서명란 ── */
+  .step{ margin:0 0 22px; }
+  .step .num{
+    display:inline-block; background:#15264A; color:#fff; font-weight:800;
+    font-size:12.5px; border-radius:20px; padding:2px 11px; margin-bottom:9px;
+  }
+  .pick{ font-size:16.5px; line-height:2.3; }
+  .pick .box{ font-size:19px; margin-right:7px; }
+  .pick .tail{ font-size:13.5px; color:#6B7280; }
+  .fill{ display:inline-block; min-width:110px; border-bottom:1.3px solid #9AA0AE; }
+  .signbox{ border:1.5px solid #CFD7E6; border-radius:12px; padding:22px 24px; }
+  .signbox .line{ margin:0 0 17px; font-size:15.5px; }
+  .signbox .line:last-child{ margin-bottom:0; }
+
+  footer{
+    margin-top:46px; padding-top:18px; border-top:1px solid #E3E8F2;
+    font-size:12.5px; color:#8A8FA3; display:flex; flex-wrap:wrap; gap:6px 20px;
+  }
+  @media print{ body{ padding:0; max-width:none; } }
+
+  .shot{ margin:0; }
+  .shotcap{ font-size:13px; color:#5E6472; margin-top:7px; line-height:1.6; }
+  .shots{ display:grid; grid-template-columns:1fr 1fr; gap:22px 20px; margin:0 0 22px; }
+  @media(max-width:520px){ .shots{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<p class="eyebrow">필수 문서</p>
+<h1>개인정보 처리방침</h1>
+<p class="lede">「오늘의 숙제」가 어떤 정보를 받아 어디에 두고 언제 지우는지 적은 문서입니다.</p>
+<div class="forwho"><b>누가</b> 보호자 · 학생 · 선생님 누구나 &nbsp;|&nbsp; <b>언제</b> 궁금할 때 아무 때나 &nbsp;|&nbsp; <b>왜</b> 법으로 공개해야 하고, 무엇보다 알 권리가 있어서</div>
+
+<div class="key">
+  이 방침은 앱 안에서도 그대로 볼 수 있습니다. 「마이페이지 → 개인정보 처리방침」
+</div>
+
+<h2>1. 무엇을 받나요</h2>
+<div class="rows">
+  <div class="row"><div class="k">계정을 만들 때</div><div class="v">이름, 로그인 아이디, 비밀번호
+    <small>학년은 넣어도 되고 안 넣어도 됩니다.</small></div></div>
+  <div class="row"><div class="k">숙제를 낼 때</div><div class="v">숙제 사진, 올린 시각</div></div>
+  <div class="row"><div class="k">저절로 쌓이는 것</div><div class="v">승인·반려 기록, 마지막으로 접속한 시각</div></div>
+</div>
+<p><b>받지 않는 것</b> — 주민등록번호, 집 주소, 전화번호, 보호자 연락처, 위치, 결제 정보.
+앱에 넣는 칸 자체가 없습니다.</p>
+
+<h2>2. 왜 받나요</h2>
+<ul>
+  <li>이름·아이디·비밀번호 — 누가 로그인했는지 가리려고</li>
+  <li>숙제 사진 — 선생님이 보고 확인하려고</li>
+  <li>승인 기록 — 학생과 보호자가 지난 숙제를 다시 보려고</li>
+</ul>
+<p>이 셋 말고 다른 데는 쓰지 않습니다. 광고에 쓰지 않고, 팔지 않습니다.</p>
+
+<h2>3. 누가 볼 수 있나요</h2>
+<div class="seegrid">
+  <div class="see"><div class="mark">볼 수 있음</div>
+    <div class="who">학생 본인</div><div class="what">자기 숙제, 자기 사진, 자기 기록</div></div>
+  <div class="see"><div class="mark">볼 수 있음</div>
+    <div class="who">담당 선생님</div><div class="what">자기 반 학생의 이름과 제출물</div></div>
+  <div class="see no"><div class="mark">볼 수 없음</div>
+    <div class="who">다른 반 학생·선생님</div><div class="what">주소를 알아도 서버가 막습니다</div></div>
+  <div class="see no"><div class="mark">볼 수 없음</div>
+    <div class="who">같은 반 다른 학생</div><div class="what">서로의 사진은 열리지 않습니다</div></div>
+</div>
+<p>보호자께는 따로 계정을 드리지 않습니다. 학생 계정으로 같이 보시면 됩니다.</p>
+
+<h2>4. 어디에 두나요</h2>
+<div class="rows">
+  <div class="row"><div class="k">서버</div><div class="v">구글 Firebase (Cloud Firestore)</div></div>
+  <div class="row"><div class="k">위치</div><div class="v">서울 (asia-northeast3) — 한국 안입니다</div></div>
+  <div class="row"><div class="k">통신</div><div class="v">전부 암호화 (HTTPS)</div></div>
+</div>
+<p>서버 운영은 구글에 맡기고 있습니다(처리위탁). 구글은 저장과 전송만 맡고,
+안의 내용을 다른 데 쓰지 않습니다.</p>
+
+<h2>5. 언제 지우나요</h2>
+<ul>
+  <li>앱을 쓰는 동안 보관합니다.</li>
+  <li><b>계정을 지우거나 수업을 그만두면 즉시</b> 사진과 기록을 지웁니다.</li>
+  <li>선생님이 숙제를 지우면 그 숙제에 달린 제출물도 같이 지워집니다.</li>
+</ul>
+<p>따로 백업해 두지 않습니다. 지우면 되살릴 수 없습니다.</p>
+
+<h2>6. 무엇을 요청하실 수 있나요</h2>
+<ul>
+  <li>어떤 정보가 들어 있는지 보여 달라 (열람)</li>
+  <li>틀린 것을 고쳐 달라 (정정)</li>
+  <li>지워 달라 (삭제)</li>
+  <li>쓰지 말아 달라 (처리정지)</li>
+</ul>
+<p>아래 연락처로 말씀해 주시면 처리해 드립니다. 만 14세 미만 학생은 보호자께서 대신 요청하실 수 있습니다.</p>
+
+<h2>7. 만 14세 미만 학생</h2>
+<p>「개인정보 보호법」 제22조의2에 따라 보호자 동의를 받고 가입합니다.
+동의서로 받고 있으며, 동의하지 않으시면 가입하지 않습니다.</p>
+
+<h2>8. 안전을 위해 해 둔 것</h2>
+<ul>
+  <li>통신 암호화 (HTTPS)</li>
+  <li>서버에 접근 규칙을 걸어, 자기 반 바깥 자료는 요청해도 거절됩니다</li>
+  <li>비밀번호는 원래 글자 그대로 저장하지 않습니다</li>
+  <li>관리자 기능은 따로 비밀번호를 넣어야 열립니다</li>
+</ul>
+
+<h2>9. 쿠키·추적</h2>
+<p>광고용 쿠키나 추적 도구를 쓰지 않습니다. 로그인 상태를 기억하는 데만 씁니다.</p>
+
+<h2>10. 바뀌면 알려 드립니다</h2>
+<p>이 방침이 바뀌면 앱 공지로 알려 드립니다. 중요한 내용이 바뀌면 다시 동의를 받습니다.</p>
+
+<h2>문의</h2>
+<div class="rows">
+  <div class="row"><div class="k">만든 사람</div><div class="v">김주원</div></div>
+  <div class="row"><div class="k">메일</div><div class="v">kimnui2012@gmail.com</div></div>
+  <div class="row"><div class="k">이 방침 날짜</div><div class="v">2026년 12월 17일</div></div>
+</div>
+
+<footer><span>김주원 · kimnui2012@gmail.com</span><span>2026년 12월 17일</span></footer>
+</body>
+</html>
