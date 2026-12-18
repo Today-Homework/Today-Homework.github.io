@@ -4,7 +4,7 @@
   ✅ 반 생성
 
 [선생님] 학생 계정 발급
-   발급: [{"name":"이준호","id":"834zwk5","pw":"@abcd1234"},{"name":"박지민","id":"834jphd","pw":"@abcd1234"}]
+   발급: [{"name":"이준호","id":"404a29x","pw":"@abcd1234"},{"name":"박지민","id":"4044kre","pw":"@abcd1234"}]
   ✅ 학생 계정 2개 발급 — 2개
   ✅ 명단에 학생 표시
 
@@ -15,11 +15,11 @@
   ✅ 학생 로그인 — page-home / 
   ✅ 첫 로그인에 비번 변경 요구
   ✅ 비번 변경 완료
-   학생이 본 것: {"cls":1,"hw":1,"name":"연동반kpw4"}
+   학생이 본 것: {"cls":1,"hw":1,"name":"연동반ly5h"}
   ✅ ★ 선생님이 낸 숙제가 학생에게 도착 — 1건
 
 [학생] 숙제 제출
-   학생 상태: {"subs":1,"status":["pending"],"ids":["hw1_mxqfl8k6_aUkloyYiErXveqOlqf9WBIcBm8F2"],"uid":"aUkloyYiErXveqOlqf9WBIcBm8F2","currentUserId":"aUkloyYiErXveqOlqf9WBIcBm8F2","pending":0,"failed":false,"modal":false,"modalText":"인터넷 연결을 확인하고 다시 시도해 주세요"}
+   학생 상태: {"subs":1,"status":["pending"],"ids":["hw1_mxsomg86_xHelwCYuLUbp7wZ25qSdDrAmSpd2"],"uid":"xHelwCYuLUbp7wZ25qSdDrAmSpd2","currentUserId":"xHelwCYuLUbp7wZ25qSdDrAmSpd2","pending":0,"failed":false,"modal":false,"modalText":"인터넷 연결을 확인하고 다시 시도해 주세요"}
   ✅ 제출 저장 — ["pending"]
   ✅ 서버 쓰기 실패 없음 — 인터넷 연결을 확인하고 다시 시도해 주세요
 
@@ -36,7 +36,7 @@
   ✅ 선생님 승인 처리(화면)
    서버 확인: {"pending":0,"failed":false,"서버status":"approved"}
   ✅ 승인이 서버에 반영 — {"pending":0,"failed":false,"서버status":"approved"}
-   학생 구독 상태: {"subs":1,"ids":["hw1_mxqfl8k6_aUkloyYiErXveqOlqf9WBIcBm8F2"],"hwIds":["hw1_mxqfl8k6"],"uid":"aUkloyYiErXveqOlqf9WBIcBm8F2","구독수":6}
+   학생 구독 상태: {"subs":1,"ids":["hw1_mxsomg86_xHelwCYuLUbp7wZ25qSdDrAmSpd2"],"hwIds":["hw1_mxsomg86"],"uid":"xHelwCYuLUbp7wZ25qSdDrAmSpd2","구독수":6}
 
 [학생] 승인 결과가 보이는지
   ✅ ★ 승인 결과가 학생에게 도착 — approved

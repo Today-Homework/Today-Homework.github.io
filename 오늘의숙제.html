@@ -3243,7 +3243,8 @@
     #manageStudentList, #approveStudentList, #hwManageList,
     #studentsClassList, #sClassList, #mypageClassList, #t-mypageClassList,
     #tab-remaining.active, #tab-past.active, #pendingList,
-    #calDayList, #tHwDayList, #missingStudentList{
+    #calDayList, #tHwDayList, #missingStudentList,
+    #sysBannerStudent, #sysBannerTeacher, #sNoticeList, #tNoticeList{
       display:grid;
       grid-template-columns:repeat(2, minmax(0, 1fr));
       gap:10px;
@@ -3254,9 +3255,29 @@
     #studentsClassList > *, #sClassList > *, #mypageClassList > *,
     #t-mypageClassList > *, #tab-remaining > *, #pendingList > *,
     #tab-past > *, #calDayList > *, #tHwDayList > *,
-    #tab-pending > *, #missingStudentList > *{
+    #tab-pending > *, #missingStudentList > *,
+    #sysBannerStudent > *, #sysBannerTeacher > *,
+    #sNoticeList > *, #tNoticeList > *{
       margin-bottom:0;
     }
+    /* 로그인·가입처럼 가운데 한 줄만 쓰는 화면은, 넓은 화면에서 글자 몇 개가
+       허공에 뜬 것처럼 보였다. 테두리를 둘러 '여기가 입력하는 자리'라고
+       알려 준다. 아래 메뉴가 없는 화면(로그인 계열)에만 건다. */
+    .page:not(:has(> .bottom-nav)) .onboard-center{
+      flex:0 1 auto;
+      width:100%;
+      max-width:470px;
+      align-self:center;
+      margin:auto 0;
+      padding:36px 36px 40px;
+      border:1px solid var(--line);
+      border-radius:26px;
+      background:var(--card);
+      box-shadow:0 22px 60px rgba(20,25,60,0.09);
+    }
+    .page:not(:has(> .bottom-nav)) .onboard-center::before,
+    .page:not(:has(> .bottom-nav)) .onboard-center::after{ display:none; }
+
     /* 안내 문구, 구분선, 추가 단추는 한 줄을 통째로 쓴다 */
     .empty-state, .empty-approval, .section-divider,
     .add-class-btn, .add-hw-btn, .empty-class-card{
@@ -3272,14 +3293,15 @@
      :has()로 '아래 메뉴가 있는 화면'만 골라 바꾼다. 화면 이름을 일일이
      적어 두면 나중에 만든 화면이 빠진다(전에 그런 일이 있었다). */
   @media (min-width: 1120px){
-    body[data-role="teacher"] .app-shell{ max-width:1120px; }
+    .app-shell{ max-width:1120px; }
+    body[data-role="teacher"] .app-shell{ max-width:1180px; }
 
-    body[data-role="teacher"] .page.active:has(> .bottom-nav){
+    .page.active:has(> .bottom-nav){
       display:grid;
       grid-template-columns:212px minmax(0, 1fr);
       grid-template-rows:minmax(0, 1fr);
     }
-    body[data-role="teacher"] .page.active > .bottom-nav{
+    .page.active > .bottom-nav{
       grid-column:1;
       grid-row:1 / -1;
       flex-direction:column;
@@ -3290,7 +3312,7 @@
       border-right:1px solid var(--line);
       background:var(--tint);
     }
-    body[data-role="teacher"] .page.active > .bottom-nav .nav-item{
+    .page.active > .bottom-nav .nav-item{
       flex:0 0 auto;
       flex-direction:row;
       justify-content:flex-start;
@@ -3301,35 +3323,35 @@
       font-size:14px;
       letter-spacing:0;
     }
-    body[data-role="teacher"] .page.active > .bottom-nav .nav-item.active{
+    .page.active > .bottom-nav .nav-item.active{
       background:var(--point-light);
     }
-    body[data-role="teacher"] .page.active > .bottom-nav .nav-item svg{
+    .page.active > .bottom-nav .nav-item svg{
       width:19px;
       height:19px;
     }
-    body[data-role="teacher"] .page.active > .home-content{
+    .page.active > .home-content{
       grid-column:2;
       grid-row:1 / -1;
     }
 
     /* 숙제 목록: 위는 고정, 아래만 구른다 */
-    body[data-role="teacher"] #page-list.active{
+    #page-list.active{
       grid-template-rows:auto minmax(0, 1fr);
     }
-    body[data-role="teacher"] #page-list.active > .list-fixed-top{ grid-column:2; grid-row:1; }
-    body[data-role="teacher"] #page-list.active > .list-area{ grid-column:2; grid-row:2; }
+    #page-list.active > .list-fixed-top{ grid-column:2; grid-row:1; }
+    #page-list.active > .list-area{ grid-column:2; grid-row:2; }
 
     /* 반 상세: 제목 줄, 탭, 내용 */
-    body[data-role="teacher"] #page-t-class-detail.active{
+    #page-t-class-detail.active{
       grid-template-rows:auto auto minmax(0, 1fr);
     }
-    body[data-role="teacher"] #page-t-class-detail.active > .ob-top-bar{ grid-column:2; grid-row:1; }
-    body[data-role="teacher"] #page-t-class-detail.active > .tabs{ grid-column:2; grid-row:2; margin:0 32px; }
-    body[data-role="teacher"] #page-t-class-detail.active > .detail-content{ grid-column:2; grid-row:3; }
+    #page-t-class-detail.active > .ob-top-bar{ grid-column:2; grid-row:1; }
+    #page-t-class-detail.active > .tabs{ grid-column:2; grid-row:2; margin:0 32px; }
+    #page-t-class-detail.active > .detail-content{ grid-column:2; grid-row:3; }
 
-    body[data-role="teacher"] .home-content{ padding:32px 40px 24px; }
-    body[data-role="teacher"] #page-list .list-fixed-top{ padding:28px 40px 0; }
+    .home-content{ padding:32px 40px 24px; }
+    #page-list .list-fixed-top{ padding:28px 40px 0; }
     body[data-role="teacher"] #manageStudentList,
     body[data-role="teacher"] #approveStudentList,
     body[data-role="teacher"] #hwManageList,
@@ -3339,6 +3361,27 @@
       grid-template-columns:repeat(3, minmax(0, 1fr));
     }
   }
+
+  /* ===== 큰 모니터 (1500px 이상) =====
+     1120px 에서 멈춰 두었더니 24인치 모니터에서는 양옆이 한참 비었다.
+     더 넓히되 끝없이 늘리지는 않는다. 글줄이 너무 길면 오히려 읽기 나쁘다. */
+  @media (min-width: 1500px){
+    .app-shell{ max-width:1240px; }
+    body[data-role="teacher"] .app-shell{ max-width:1400px; }
+
+    .page.active:has(> .bottom-nav){ grid-template-columns:240px minmax(0, 1fr); }
+    .home-content{ padding:36px 48px 28px; }
+    #page-list .list-fixed-top{ padding:32px 48px 0; }
+
+    /* 선생님 명단·현황은 네 칸까지 */
+    body[data-role="teacher"] #manageStudentList,
+    body[data-role="teacher"] #approveStudentList,
+    body[data-role="teacher"] #studentsClassList,
+    body[data-role="teacher"] #missingStudentList{
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+    }
+  }
+
 </style>
 </head>
 <body>

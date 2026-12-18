@@ -192,9 +192,18 @@ await S.evaluate(()=>closeSysPopup()); await S.waitForTimeout(400);
 ok('창을 닫아도 홈에는 남음', (await seen(S)).배너.includes('둘 다 띄웁니다'));
 
 console.log('\n[7] 달력이 더럽혀지지 않았는지');
-const cal = await S.evaluate(()=>({ 일정수: events.length, 공지수: sysNotices.length }));
+/* events 칸은 모두가 함께 쓴다(공지도 여기 담는다). 다른 검사가 만든 달력
+   일정이 남아 있을 수 있으므로 '하나도 없어야 한다'로 보면 안 된다.
+   정작 확인할 것은 '공지가 달력 쪽으로 새지 않았나'다. */
+const cal = await S.evaluate(()=>({
+  일정수: events.length,
+  공지수: sysNotices.length,
+  샌공지: events.filter(e=>e.kind==='sys').length,
+  내반에보이는일정: (typeof myClassEvents==='function' ? myClassEvents().length : -1),
+}));
 console.log('   ',JSON.stringify(cal));
-ok('★ 공지가 달력 일정으로 새지 않음', cal.일정수===0 && cal.공지수>=6, JSON.stringify(cal));
+ok('★ 공지가 달력 일정으로 새지 않음', cal.샌공지===0 && cal.공지수>=6, JSON.stringify(cal));
+ok('남의 달력 일정이 내 달력에 안 보임', cal.내반에보이는일정===0, JSON.stringify(cal));
 
 console.log('\n[8] 지우기');
 const before = await T.evaluate(()=>sysNotices.length);
