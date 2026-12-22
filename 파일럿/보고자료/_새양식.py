@@ -10,7 +10,7 @@
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TODAY = '2026년 12월 17일'
+TODAY = '2026년 12월 22일'
 
 CSS = """
   @page{ margin:18mm 16mm; }

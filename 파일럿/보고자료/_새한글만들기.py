@@ -44,8 +44,21 @@ def kid(node, tag=None, cls=None):
 
 
 def txt(n):
-    """줄바꿈을 한 칸으로, 빈칸 여러 개를 하나로"""
-    return re.sub(r'\s+', ' ', plain(n) if n is not None else '').strip()
+    """줄바꿈을 한 칸으로, 빈칸 여러 개를 하나로.
+       plain() 은 <br> 을 그냥 버려서 '학생 이름비밀번호' 처럼 붙었다.
+       <br> 자리에는 가운뎃점을 넣어 두 낱말임을 보이게 한다."""
+    if n is None:
+        return ''
+    def walk(x, out):
+        if x.tag == '#text':
+            out.append(x.text)
+        elif x.tag == 'br':
+            out.append(' · ')
+        for k in x.kids:
+            walk(k, out)
+    out = []
+    walk(n, out)
+    return re.sub(r'\s+', ' ', ''.join(out)).strip()
 
 
 def walk(node, out, imgs, shots, cnt):
@@ -87,19 +100,38 @@ def walk(node, out, imgs, shots, cnt):
             out.append(table(data, widths=[K.BODY_W * 38 // 100,
                                            K.BODY_W * 62 // 100], head=False))
     elif tag == 'div' and 'step' in c:
+        # 서명란·선택지는 한 줄로 붙이면 안 된다. 떼어서 줄마다 따로 쓴다.
         num = kid(node, 'span', 'num')
-        rest = Node('div')
+        inline, chunks = Node('div'), []
         for k in node.kids:
-            if k is not num:
-                rest.kids.append(k)
-        out.append(P('%s. %s' % (txt(num) or '', txt(rest))))
+            if k is num:
+                continue
+            kc = k.cls()
+            if (k.tag == 'div' and ('signbox' in kc or 'pick' in kc)) or \
+               (k.tag == 'p' and 'sub' in kc) or k.tag in ('ul', 'ol'):
+                chunks.append(k)
+            else:
+                inline.kids.append(k)
+        head = txt(inline)
+        out.append(P(('%s %s' % (txt(num) or '', head)).strip()))
+        for ch in chunks:
+            walk(ch, out, imgs, shots, cnt)
     elif tag == 'div' and ('key' in c or 'note' in c):
         out.append(P('※ ' + txt(node)))
     elif tag == 'div' and 'signbox' in c:
         for part in [k for k in node.kids if k.tag in ('div', 'p')]:
             out.append(P(txt(part)))
+        out.append(P(''))
     elif tag == 'div' and 'pick' in c:
-        out.append(P(txt(node)))
+        # <br> 로 나뉜 고르는 줄들을 한 줄씩 쓴다
+        line = Node('div')
+        for k in node.kids:
+            if k.tag == 'br':
+                if txt(line): out.append(P(txt(line)))
+                line = Node('div')
+            else:
+                line.kids.append(k)
+        if txt(line): out.append(P(txt(line)))
     elif tag == 'div' and 'forwho' in c:
         out.append(P(txt(node)))
     elif tag == 'figure' and 'shot' in c:

@@ -158,8 +158,9 @@ def block(doc, node, tmpdir, counter):
             p = cells[0].paragraphs[0]
             p.paragraph_format.space_after = Pt(4)
             p.paragraph_format.space_before = Pt(4)
-            rr = p.add_run(plain(k_) if k_ is not None else '')
-            set_font(rr, size=10, bold=True, color=SLATE)
+            if k_ is not None:
+                # plain() 은 <br> 을 버려서 '학생 이름비밀번호' 처럼 붙어 나왔다.
+                emit_inline(p, k_, bold=True, color=SLATE, size=10)
             cells[1].text = ''
             p = cells[1].paragraphs[0]
             p.paragraph_format.space_after = Pt(4)
@@ -200,20 +201,32 @@ def block(doc, node, tmpdir, counter):
         doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
     elif tag == 'div' and 'step' in c:
+        # 단계 상자 안에는 글만 있을 때도 있고 서명란·선택지가 통째로
+        # 들어 있을 때도 있다. 전부 한 문단에 밀어 넣었더니 동의서 서명란이
+        # '학생 이름 ___보호자 성함 ___날짜 ___' 처럼 한 줄로 붙어 나왔다.
+        # 덩어리로 다뤄야 할 것은 떼어서 따로 그린다.
         num = kid(node, 'span', 'num')
-        rest = Node('div')
+        inline, chunks = Node('div'), []
         for k in node.kids:
-            if k is not num:
-                rest.kids.append(k)
+            if k is num:
+                continue
+            kc = k.cls()
+            if (k.tag == 'div' and ('signbox' in kc or 'pick' in kc)) or \
+               (k.tag == 'p' and 'sub' in kc) or k.tag in ('ul', 'ol'):
+                chunks.append(k)
+            else:
+                inline.kids.append(k)
         p = doc.add_paragraph()
         para_border(p, 'C9D6EE', 18, ('left',))
         p.paragraph_format.left_indent = Cm(0.4)
-        p.paragraph_format.space_before = Pt(6)
-        p.paragraph_format.space_after = Pt(6)
+        p.paragraph_format.space_before = Pt(10)
+        p.paragraph_format.space_after = Pt(4)
         if num is not None:
             r = p.add_run('%s  ' % plain(num))
-            set_font(r, size=10, bold=True, color=NAVY)
-        emit_inline(p, rest, size=10)
+            set_font(r, size=10.5, bold=True, color=NAVY)
+        emit_inline(p, inline, size=10)
+        for ch in chunks:
+            block(doc, ch, tmpdir, counter)
 
     elif tag == 'div' and ('key' in c or 'note' in c):
         callout(doc, node,
@@ -225,8 +238,8 @@ def block(doc, node, tmpdir, counter):
             p = doc.add_paragraph()
             para_border(p, 'CFD7E6', 10, ('left',))
             p.paragraph_format.left_indent = Cm(0.4)
-            p.paragraph_format.space_before = Pt(10 if i == 0 else 6)
-            p.paragraph_format.space_after = Pt(6)
+            p.paragraph_format.space_before = Pt(12 if i == 0 else 10)
+            p.paragraph_format.space_after = Pt(10)
             emit_inline(p, part, size=11)
 
     elif tag == 'div' and 'pick' in c:
